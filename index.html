@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn a Language (German) | Lesson 1 — Personalpronomen</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --red: #CC0000;
+    --gold: #FFCC00;
+    --cream: #FFFDF5;
+    --light: #F0EBD8;
+    --muted: #7A7060;
+    --gold-dark: #B8960A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  /* HEADER */
+  header { background: var(--black); color: var(--cream); padding: 0; position: relative; overflow: hidden; }
+
+  .header-stripe-top {
+    height: 8px;
+    background: linear-gradient(90deg, var(--black) 33.3%, var(--red) 33.3%, var(--red) 66.6%, var(--gold) 66.6%);
+  }
+
+  .header-inner { padding: 48px 32px 44px; text-align: center; position: relative; z-index: 1; }
+
+  header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255,204,0,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .brand-flag { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 24px; }
+  .flag-bar { height: 3px; width: 60px; }
+  .flag-bar.b { background: var(--black); border: 1px solid #444; }
+  .flag-bar.r { background: var(--red); }
+  .flag-bar.g { background: var(--gold); }
+
+  .issue-tag {
+    display: inline-block;
+    border: 1px solid rgba(255,204,0,0.4);
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    margin-bottom: 22px;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 7vw, 64px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.05;
+    margin-bottom: 6px;
+  }
+
+  header h1 .brand-gold { color: var(--gold); font-style: italic; }
+  .header-subtitle { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,253,245,0.4); margin-top: 10px; }
+  .byline { margin-top: 20px; font-size: 13px; color: rgba(255,253,245,0.55); letter-spacing: 1px; }
+  .byline strong { color: var(--gold); font-weight: 500; }
+
+  .stripe-divider {
+    height: 6px;
+    background: linear-gradient(90deg, var(--black) 33.3%, var(--red) 33.3%, var(--red) 66.6%, var(--gold) 66.6%);
+  }
+
+  /* LAYOUT */
+  .container { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+
+  /* INTRO */
+  .intro { padding: 52px 0 0; }
+  .intro-label { display: block; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin-bottom: 14px; }
+  .intro p { font-size: 16.5px; color: #2a2a2a; margin-bottom: 16px; line-height: 1.9; }
+
+  /* SECTION HEADS */
+  .section-head { display: flex; align-items: center; gap: 16px; margin: 52px 0 24px; }
+  .section-head .num { font-family: 'Playfair Display', serif; font-size: 52px; color: var(--gold); opacity: 0.25; line-height: 1; flex-shrink: 0; font-weight: 700; }
+  .section-head .text h2 { font-family: 'Playfair Display', serif; font-size: 23px; font-weight: 700; line-height: 1.2; }
+  .section-head .text p { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+
+  /* BODY TEXT */
+  .body-text { font-size: 15.5px; color: #2a2a2a; margin-bottom: 16px; line-height: 1.9; }
+  .hi { background: rgba(255,204,0,0.25); padding: 1px 5px; font-weight: 500; }
+
+  hr.rule { border: none; border-top: 1px solid var(--light); margin: 0; }
+
+  /* CASES BANNER
+     The four pills must sit entirely within the black box.
+     They use a semi-transparent fill so the black shows through clearly.
+  */
+  .cases-banner {
+    background: var(--black);
+    color: var(--cream);
+    padding: 26px 24px 28px;
+    margin: 32px 0;
+    border-left: 5px solid var(--gold);
+  }
+
+  .cases-banner h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .cases-banner > p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255,253,245,0.65);
+  }
+
+  .cases-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  /* All four pills: same fixed height, fully contained within banner */
+  .case-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,204,0,0.22);
+    height: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0 6px;
+    text-align: center;
+  }
+
+  .case-pill .case-name {
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 12.5px;
+    line-height: 1.2;
+  }
+
+  .case-pill .case-role {
+    color: rgba(255,253,245,0.58);
+    font-size: 10px;
+    line-height: 1.3;
+  }
+
+  /* ALERT BOXES */
+  .alert-box {
+    border-left: 4px solid var(--gold);
+    background: #fffbe6;
+    padding: 18px 22px;
+    margin: 28px 0;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .alert-box.red-alert { border-left-color: var(--red); background: #fff5f5; }
+
+  .alert-label {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .alert-box.red-alert .alert-label { color: var(--red); }
+
+  /* PRONOUN CARDS
+     Tag sits at the top on its own line.
+     de / pron / en stack below — no position:absolute anywhere.
+  */
+  .pronoun-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 24px 0;
+  }
+
+  .p-card {
+    background: var(--black);
+    color: var(--cream);
+    padding: 15px 17px 18px;
+    border-bottom: 3px solid transparent;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .p-card.gold-accent { border-bottom-color: var(--gold); }
+  .p-card.red-accent  { border-bottom-color: var(--red); }
+  .p-card.full-width  { grid-column: 1 / -1; background: #780000; border-bottom-color: var(--gold); }
+
+  .p-card .tag {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border: 1px solid rgba(255,204,0,0.28);
+    color: rgba(255,204,0,0.5);
+    margin-bottom: 10px;
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+
+  .p-card.red-accent .tag  { border-color: rgba(255,130,130,0.3); color: rgba(255,150,150,0.65); }
+  .p-card.full-width .tag  { border-color: rgba(255,204,0,0.4); color: rgba(255,204,0,0.75); }
+
+  .p-card .de {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1.1;
+    margin-bottom: 3px;
+  }
+
+  .p-card.red-accent .de { color: #ffaaaa; }
+  .p-card.full-width .de { font-size: 31px; }
+
+  .p-card .pron {
+    font-size: 11px;
+    color: rgba(255,253,245,0.35);
+    letter-spacing: 0.8px;
+    margin-bottom: 7px;
+  }
+
+  .p-card .en {
+    font-size: 13px;
+    color: rgba(255,253,245,0.78);
+    line-height: 1.45;
+  }
+
+  /* EXAMPLE BLOCK */
+  .example-block { background: white; border: 1px solid var(--light); margin: 24px 0; }
+
+  .example-header {
+    background: var(--black);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .example-header span { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+
+  .example-line {
+    padding: 13px 20px;
+    border-bottom: 1px solid var(--light);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .example-line:last-child { border-bottom: none; }
+  .example-de { font-weight: 500; font-size: 15px; color: var(--black); }
+  .example-de .pronoun-hi { background: var(--gold); padding: 1px 5px; color: var(--black); font-weight: 600; }
+  .example-en { font-size: 13.5px; color: var(--muted); font-style: italic; }
+
+  /* FUN FACT */
+  .fun-fact { background: var(--red); color: white; padding: 28px 32px; margin: 36px 0; }
+  .fun-label { display: block; font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 10px; }
+  .fun-fact p { font-size: 15.5px; line-height: 1.75; }
+
+  /* QUIZ */
+  .quiz { background: white; border: 1px solid var(--light); border-top: 3px solid var(--gold); padding: 32px; margin: 32px 0; }
+  .quiz-title { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .quiz-title span { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); font-family: 'DM Sans', sans-serif; font-weight: 300; }
+  .quiz-item { margin-bottom: 22px; padding-bottom: 22px; border-bottom: 1px dashed var(--light); }
+  .quiz-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .quiz-q { font-weight: 500; font-size: 15px; margin-bottom: 10px; color: var(--black); }
+  .quiz-a { display: inline-block; background: var(--cream); padding: 8px 16px; font-size: 14px; color: var(--muted); cursor: pointer; filter: blur(5px); transition: filter 0.3s ease; user-select: none; border: 1px solid var(--light); max-width: 100%; }
+  .quiz-a:hover { filter: blur(0); }
+  .quiz-hint { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+  /* VOCAB GRID
+     Two outer columns. Each vocab-item is itself a two-column inner grid
+     (German | English). This keeps text strictly within borders.
+  */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 2px solid var(--black);
+    border-left: 1px solid var(--light);
+    margin: 20px 0;
+    overflow: hidden;
+  }
+
+  .vocab-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-right: 1px solid var(--light);
+    border-bottom: 1px solid var(--light);
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .vocab-de, .vocab-en {
+    padding: 9px 12px;
+    font-size: 13px;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    line-height: 1.5;
+  }
+
+  .vocab-de {
+    font-weight: 500;
+    color: var(--red);
+    border-right: 1px solid var(--light);
+    background: #fafaf8;
+  }
+
+  .vocab-en { color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    color: rgba(255,253,245,0.45);
+    text-align: center;
+    padding: 44px 24px;
+    margin-top: 64px;
+    font-size: 13px;
+  }
+
+  .footer-brand { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--gold); margin-bottom: 4px; }
+  .footer-sub { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,253,245,0.25); margin-bottom: 16px; }
+  footer p { margin-bottom: 5px; }
+
+  .next-pill {
+    display: inline-block;
+    border: 1px solid rgba(255,204,0,0.3);
+    color: var(--gold);
+    padding: 9px 22px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 20px;
+  }
+
+  .footer-stripe {
+    height: 5px;
+    background: linear-gradient(90deg, var(--black) 33.3%, var(--red) 33.3%, var(--red) 66.6%, var(--gold) 66.6%);
+    margin-top: 32px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-stripe-top"></div>
+  <div class="header-inner">
+    <div class="brand-flag">
+      <div class="flag-bar b"></div>
+      <div class="flag-bar r"></div>
+      <div class="flag-bar g"></div>
+    </div>
+    <div class="issue-tag">Lesson 1 · Daily German · May 2026</div>
+    <h1>Learn a Language<br><span class="brand-gold">(German)</span></h1>
+    <p class="header-subtitle">Your daily step into the German language</p>
+    <p class="byline">by <strong>Herr Deutsch</strong></p>
+  </div>
+</header>
+<div class="stripe-divider"></div>
+
+<div class="container">
+
+  <!-- INTRO -->
+  <section class="intro">
+    <span class="intro-label">Today's Lesson</span>
+    <p>Willkommen — welcome. This is Lesson 1, and we are starting where every solid German foundation begins: <strong>Personalpronomen</strong>. Before we dive in, a quick heads-up — we will be touching on a concept called <em>cases</em> today. Don't worry about it yet. By the end of this lesson it will make perfect sense.</p>
+    <p>Personal pronouns — the small words like I, you, he, she, we, they — are the skeleton of every sentence you will ever speak or write in German. Get these right and you have a platform to build everything else on. Let's go.</p>
+  </section>
+
+  <hr class="rule" style="margin-top:40px;">
+
+  <!-- SECTION 01 -->
+  <section>
+    <div class="section-head">
+      <div class="num">01</div>
+      <div class="text">
+        <h2>Was sind Personalpronomen?</h2>
+        <p>What are personal pronouns — and why do they matter</p>
+      </div>
+    </div>
+
+    <p class="body-text">The word <span class="hi">Personalpronomen</span> literally means "personal pronouns" in German. They are the short words that replace nouns — people, animals, things — so you are not repeating the same name over and over. Instead of saying "Maria went to the market and Maria bought bread and Maria came home," you say "Maria went to the market, <em>she</em> bought bread, and <em>she</em> came home." That is a pronoun doing its job.</p>
+
+    <p class="body-text">In German, pronouns do the same job — they just carry one extra layer of complexity that English dropped centuries ago: they <strong>change form depending on their role in a sentence</strong>. That role is determined by something called a <em>case</em>. Today we are only dealing with the first case — the Nominativ. One thing at a time.</p>
+  </section>
+
+  <hr class="rule">
+
+  <!-- SECTION 02: CASES -->
+  <section>
+    <div class="section-head">
+      <div class="num">02</div>
+      <div class="text">
+        <h2>A Word on Cases — Don't Skip This</h2>
+        <p>The concept that unlocks the whole language</p>
+      </div>
+    </div>
+
+    <p class="body-text">German has four cases. Every noun, article, adjective, and pronoun in the language behaves according to whichever case it is in. Here they are — names and roles only for now:</p>
+
+    <div class="cases-banner">
+      <h3>Die vier Fälle — The Four Cases</h3>
+      <p>Think of cases as job titles. Every word in a German sentence has a job. The case tells you what that job is.</p>
+      <div class="cases-row">
+        <div class="case-pill">
+          <span class="case-name">Nominativ</span>
+          <span class="case-role">The doer</span>
+        </div>
+        <div class="case-pill">
+          <span class="case-name">Akkusativ</span>
+          <span class="case-role">The receiver</span>
+        </div>
+        <div class="case-pill">
+          <span class="case-name">Dativ</span>
+          <span class="case-role">Indirect object</span>
+        </div>
+        <div class="case-pill">
+          <span class="case-name">Genitiv</span>
+          <span class="case-role">Possession</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert-box">
+      <span class="alert-label">💡 Herr Deutsch Says</span>
+      Cases sound intimidating because the word itself sounds academic. But here is the truth — you already use cases in English without knowing it. "I" vs "me" vs "my" — those are the same word in three different cases. German just applies this logic consistently to every word. Once the pattern clicks, it clicks for everything.
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- SECTION 03: NOMINATIV PRONOUNS -->
+  <section>
+    <div class="section-head">
+      <div class="num">03</div>
+      <div class="text">
+        <h2>Der Nominativ — The Subject Case</h2>
+        <p>Today's focus — the pronoun doing the action</p>
+      </div>
+    </div>
+
+    <p class="body-text">The <span class="hi">Nominativ</span> case is for the subject of a sentence — the person, place, or thing that is <em>doing</em> something. If I say "She is running," the word "she" is in the Nominativ. She is the one doing the running. Simple.</p>
+
+    <p class="body-text">Here are all the Nominativ personal pronouns. Say them out loud. These nine words appear in virtually every German sentence you will ever encounter:</p>
+
+    <div class="pronoun-grid">
+
+      <div class="p-card gold-accent">
+        <div class="tag">1st · singular</div>
+        <div class="de">ich</div>
+        <div class="pron">[ ikh ]</div>
+        <div class="en">I — when referring to yourself</div>
+      </div>
+
+      <div class="p-card gold-accent">
+        <div class="tag">2nd · singular</div>
+        <div class="de">du</div>
+        <div class="pron">[ doo ]</div>
+        <div class="en">you — informal, friend or family</div>
+      </div>
+
+      <div class="p-card gold-accent">
+        <div class="tag">3rd · singular</div>
+        <div class="de">er</div>
+        <div class="pron">[ air ]</div>
+        <div class="en">he</div>
+      </div>
+
+      <div class="p-card gold-accent">
+        <div class="tag">3rd · singular</div>
+        <div class="de">sie</div>
+        <div class="pron">[ zee ]</div>
+        <div class="en">she</div>
+      </div>
+
+      <div class="p-card gold-accent">
+        <div class="tag">3rd · singular</div>
+        <div class="de">es</div>
+        <div class="pron">[ ess ]</div>
+        <div class="en">it — usually an object</div>
+      </div>
+
+      <div class="p-card gold-accent">
+        <div class="tag">1st · plural</div>
+        <div class="de">wir</div>
+        <div class="pron">[ veer ]</div>
+        <div class="en">we</div>
+      </div>
+
+      <div class="p-card red-accent">
+        <div class="tag">2nd · plural</div>
+        <div class="de">ihr</div>
+        <div class="pron">[ eer ]</div>
+        <div class="en">you all — addressing a group informally</div>
+      </div>
+
+      <div class="p-card red-accent">
+        <div class="tag">3rd · plural</div>
+        <div class="de">sie</div>
+        <div class="pron">[ zee ]</div>
+        <div class="en">they — a group of people or things</div>
+      </div>
+
+      <div class="p-card full-width">
+        <div class="tag">formal · singular &amp; plural</div>
+        <div class="de">Sie</div>
+        <div class="pron">[ zee ] — always written with a capital S</div>
+        <div class="en">you (formal) — for elders, superiors, strangers. When in doubt, use this one.</div>
+      </div>
+
+    </div>
+
+    <div class="alert-box red-alert">
+      <span class="alert-label">⚠️ Watch Out — The sie / Sie Trap</span>
+      Three of these pronouns sound exactly alike — <strong>sie</strong> (she), <strong>sie</strong> (they), and <strong>Sie</strong> (formal you). The capital S on <em>Sie</em> is your only written clue that it is the formal one. For the other two, context and the verb form will tell you which is which. You will develop an eye for it quickly.
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- SECTION 04: EXAMPLES -->
+  <section>
+    <div class="section-head">
+      <div class="num">04</div>
+      <div class="text">
+        <h2>Beispiele — Examples</h2>
+        <p>Real sentences using every pronoun</p>
+      </div>
+    </div>
+
+    <p class="body-text"><span class="hi">Beispiel</span> means "example" in German. You just added a word to your vocabulary without trying. That is how this works. Keep collecting these words — they add up faster than you think.</p>
+
+    <p class="body-text">Here is each pronoun in a real sentence. The pronoun is highlighted:</p>
+
+    <div class="example-block">
+      <div class="example-header">
+        <span>Deutsch</span>
+        <span>English</span>
+      </div>
+      <div class="example-line">
+        <div class="example-de"><span class="pronoun-hi">Ich</span> gehe nach Hamburg.</div>
+        <div class="example-en">I am going to Hamburg.</div>
+      </div>
+      <div class="example-line">
+        <div class="example-de">Hast <span class="pronoun-hi">du</span> Zeit?</div>
+        <div class="example-en">Do you have time?</div>
+      </div>
+      <div class="example-line">
+        <div class="example-de"><span class="pronoun-hi">Er</span> kommt.</div>
+        <div class="example-en">He is coming.</div>
+      </div>
+      <div class="example-line">
+        <div class="example-de">Wer ist <span class="pronoun-hi">sie</span>?</div>
+        <div class="example-en">Who is she?</div>
+      </div>
+      <div class="example-line">
+        <div class="example-de"><span class="pronoun-hi">Es</span> ist hier.</div>
+        <div class="example-en">It is here.</div>
+      </div>
+      <div class="example-line">
+        <div class="example-de">Wo sind <span class="pronoun-hi">Ihr</span> Eltern?</div>
+        <div class="example-en">Where are your parents? <em style="font-size:12px;">(a teacher to the whole class)</em></div>
+      </div>
+      <div class="example-line">
+        <div class="example-de"><span class="pronoun-hi">Wir</span> kochen.</div>
+        <div class="example-en">We are cooking.</div>
+      </div>
+      <div class="example-line">
+        <div class="example-de">Schlafen <span class="pronoun-hi">sie</span>?</div>
+        <div class="example-en">Are they sleeping?</div>
+      </div>
+      <div class="example-line">
+        <div class="example-de">Parken <span class="pronoun-hi">Sie</span>?</div>
+        <div class="example-en">Are you parking? <em style="font-size:12px;">(formal — e.g. a traffic warden)</em></div>
+      </div>
+    </div>
+
+    <div class="alert-box">
+      <span class="alert-label">🎯 Focus Note from Herr Deutsch</span>
+      Do not stress about what the verbs are doing in those sentences — that comes later and it will make sense when it does. Right now your only job is to <strong>own the pronouns</strong>. Everything else in these examples? Consider it dessert after the main meal. The pronouns are the meal.
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- FUN FACT -->
+  <div class="fun-fact">
+    <span class="fun-label">🇩🇪 Wusstest du das? — Did You Know?</span>
+    <p>In German, <strong>ich</strong> (I) is never capitalised — unless it starts a sentence. English always writes "I" with a capital. German does not. It is one of the most common beginner mistakes. Now you know, so you will not make it. Meanwhile, <em>Sie</em> (formal you) is <em>always</em> capitalised — even in the middle of a sentence. German is precise like that. There is a logic to everything, and once you see it, you cannot unsee it.</p>
+  </div>
+
+  <!-- SECTION 05: QUIZ -->
+  <section>
+    <div class="section-head">
+      <div class="num">05</div>
+      <div class="text">
+        <h2>Kleines Quiz — Mini Quiz</h2>
+        <p>Hover the blurred box to reveal each answer</p>
+      </div>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-title">Test yourself <span>— no peeking until you have thought about it</span></div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">1. Which pronoun do you use when talking about yourself in German?</div>
+        <div class="quiz-a">ich — and remember, it is never capitalised unless it starts the sentence.</div>
+        <div class="quiz-hint">Hover to reveal 👆</div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">2. A teacher addresses the whole class: "Where are your parents?" Which pronoun fits?</div>
+        <div class="quiz-a">Ihr — the informal plural "you all." The teacher is addressing the whole group.</div>
+        <div class="quiz-hint">Hover to reveal 👆</div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">3. You see "Sie" with a capital S mid-sentence. What does it mean?</div>
+        <div class="quiz-a">Formal "you" — used when speaking to a superior, elder, or stranger. Always capitalised.</div>
+        <div class="quiz-hint">Hover to reveal 👆</div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">4. Translate: "Wir kochen."</div>
+        <div class="quiz-a">We are cooking. — Wir = we, kochen = to cook.</div>
+        <div class="quiz-hint">Hover to reveal 👆</div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">5. How many cases does German have and what are they called?</div>
+        <div class="quiz-a">Four: Nominativ (subject), Akkusativ (direct object), Dativ (indirect object), Genitiv (possession).</div>
+        <div class="quiz-hint">Hover to reveal 👆</div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">6. "sie schläft" vs "sie schlafen" — what is the difference?</div>
+        <div class="quiz-a">"sie schläft" = she sleeps (singular). "sie schlafen" = they sleep (plural). The verb ending gives it away.</div>
+        <div class="quiz-hint">Hover to reveal 👆</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section style="padding: 40px 0 0;">
+    <p class="body-text">That is Lesson 1 done. Nine pronouns — ich, du, er, sie, es, ihr, wir, sie, Sie — and a first look at the case system that makes German tick. Do not try to memorise everything in one sitting. Read it, say the pronouns out loud, and come back for the next lesson.</p>
+    <p class="body-text">Next lesson: we stay in the Nominativ case but look at how verbs change to match each pronoun — what linguists call <em>conjugation</em>. It sounds more complicated than it is. You will see.</p>
+    <p class="body-text">Viel Erfolg — Good luck. 🇩🇪</p>
+    <p class="body-text" style="color: var(--muted); font-size:14px;">— <em>Herr Deutsch</em></p>
+  </section>
+
+  <hr class="rule" style="margin-top:40px;">
+
+  <!-- ALL GERMAN WORDS -->
+  <section style="padding: 36px 0 60px;">
+    <div class="section-head">
+      <div class="num" style="opacity:0.12; font-size:44px;">DE</div>
+      <div class="text">
+        <h2>Alle deutschen Wörter — All German Words</h2>
+        <p>Every German word that appeared in this lesson</p>
+      </div>
+    </div>
+
+    <p class="body-text" style="font-size:14px; color: var(--muted);">Read through these at the end of every lesson. They build your vocabulary quietly in the background.</p>
+
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vocab-de">ich</span><span class="vocab-en">I</span></div>
+      <div class="vocab-item"><span class="vocab-de">du</span><span class="vocab-en">you (informal)</span></div>
+      <div class="vocab-item"><span class="vocab-de">er</span><span class="vocab-en">he</span></div>
+      <div class="vocab-item"><span class="vocab-de">sie</span><span class="vocab-en">she / they</span></div>
+      <div class="vocab-item"><span class="vocab-de">es</span><span class="vocab-en">it</span></div>
+      <div class="vocab-item"><span class="vocab-de">wir</span><span class="vocab-en">we</span></div>
+      <div class="vocab-item"><span class="vocab-de">ihr</span><span class="vocab-en">you all (informal plural)</span></div>
+      <div class="vocab-item"><span class="vocab-de">Sie</span><span class="vocab-en">you (formal)</span></div>
+      <div class="vocab-item"><span class="vocab-de">Personalpronomen</span><span class="vocab-en">personal pronouns</span></div>
+      <div class="vocab-item"><span class="vocab-de">Beispiel</span><span class="vocab-en">example</span></div>
+      <div class="vocab-item"><span class="vocab-de">Nominativ</span><span class="vocab-en">nominative — the subject</span></div>
+      <div class="vocab-item"><span class="vocab-de">Akkusativ</span><span class="vocab-en">accusative — direct object</span></div>
+      <div class="vocab-item"><span class="vocab-de">Dativ</span><span class="vocab-en">dative — indirect object</span></div>
+      <div class="vocab-item"><span class="vocab-de">Genitiv</span><span class="vocab-en">genitive — possession</span></div>
+      <div class="vocab-item"><span class="vocab-de">die Fälle</span><span class="vocab-en">the cases (plural)</span></div>
+      <div class="vocab-item"><span class="vocab-de">der Fall</span><span class="vocab-en">the case (singular)</span></div>
+      <div class="vocab-item"><span class="vocab-de">Wörter</span><span class="vocab-en">words (plural)</span></div>
+      <div class="vocab-item"><span class="vocab-de">das Wort</span><span class="vocab-en">the word (singular)</span></div>
+      <div class="vocab-item"><span class="vocab-de">Eltern</span><span class="vocab-en">parents</span></div>
+      <div class="vocab-item"><span class="vocab-de">Zeit</span><span class="vocab-en">time</span></div>
+      <div class="vocab-item"><span class="vocab-de">gehen</span><span class="vocab-en">to go</span></div>
+      <div class="vocab-item"><span class="vocab-de">kommen</span><span class="vocab-en">to come</span></div>
+      <div class="vocab-item"><span class="vocab-de">kochen</span><span class="vocab-en">to cook</span></div>
+      <div class="vocab-item"><span class="vocab-de">schlafen</span><span class="vocab-en">to sleep</span></div>
+      <div class="vocab-item"><span class="vocab-de">parken</span><span class="vocab-en">to park</span></div>
+      <div class="vocab-item"><span class="vocab-de">sein</span><span class="vocab-en">to be</span></div>
+      <div class="vocab-item"><span class="vocab-de">haben</span><span class="vocab-en">to have</span></div>
+      <div class="vocab-item"><span class="vocab-de">nach</span><span class="vocab-en">to / towards</span></div>
+      <div class="vocab-item"><span class="vocab-de">hier</span><span class="vocab-en">here</span></div>
+      <div class="vocab-item"><span class="vocab-de">wo</span><span class="vocab-en">where</span></div>
+      <div class="vocab-item"><span class="vocab-de">wer</span><span class="vocab-en">who</span></div>
+      <div class="vocab-item"><span class="vocab-de">willkommen</span><span class="vocab-en">welcome</span></div>
+      <div class="vocab-item"><span class="vocab-de">Hamburg</span><span class="vocab-en">Hamburg — German city</span></div>
+      <div class="vocab-item"><span class="vocab-de">viel Erfolg</span><span class="vocab-en">good luck</span></div>
+      <div class="vocab-item"><span class="vocab-de">gut gemacht</span><span class="vocab-en">well done</span></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="footer-brand">Learn a Language (German)</div>
+  <div class="footer-sub">by Herr Deutsch · Lesson 1 · May 2026</div>
+  <p>Share this with someone learning German. It costs nothing and means everything.</p>
+  <div class="next-pill">Next Lesson → Verb Conjugation Basics</div>
+  <div class="footer-stripe"></div>
+</footer>
+
+</body>
+</html>
